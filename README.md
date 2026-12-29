@@ -1,8 +1,8 @@
 # Factory Campaign for Formic
 
-**The problem:** Formic rents robots to US factories. Its [GTM Engineer ad](https://job-boards.greenhouse.io/formic/jobs/4700352006) asks for automated, AI-powered campaigns that bring in more qualified leads, with results tracked.
+**The problem:** Formic rents robots to US factories. Its [GTM Engineer ad](https://job-boards.greenhouse.io/formic/jobs/4700352006) asks for automated, AI-powered campaigns that bring in more qualified leads (likely buyers), with results tracked.
 
-**My idea:** one campaign for US food factories that keep advertising jobs lifting, stacking or packing by hand.
+**My idea:** one campaign for US food factories with a job open today for stacking or packing boxes by hand.
 
 ## What I learned first
 
@@ -16,30 +16,36 @@
 
 These stories show only companies that bought, so they can't prove what makes a factory buy.
 
-**From my first test.** I first looked for hand work plus growth in the last 90 days. I drew 100 workplaces at random from the public list kept by [OSHA](https://www.osha.gov/itadata), the US workplace safety agency. All were listed as food makers with 20 or more workers. Two AI readers looked up the first 20.
+**From two small tests that failed.** I drew workplaces at random from the public list kept by [OSHA](https://www.osha.gov/itadata), the US workplace safety agency. All were listed as food makers with 20 or more workers. Two AI readers looked up each one separately.
 
-- Both readers found a dated job ad for lifting, stacking or packing by hand at 2 of 20. Both were unsure about 7 others, mostly because of missing or old dates.
-- 0 of 20 had news of finished growth. One had an expansion still under way, which my rule did not count.
+| Rule I tried | Result | What I learned |
+|---|---|---|
+| Hand work plus growth in the last 90 days | 0 of 20 | Growth is rarely visible from outside |
+| Two or more hand-work job ads in 90 days | 0 of 20 | The rule let in the wrong jobs and missed good ones |
 
-I stopped at 20 and dropped the growth rule. Both factories with hand work had posted at least three such ads in 90 days, which gave me the idea below.
+In the second test, both AI readers said yes to 2 factories. I checked them and said no to both. One was hiring a dough mixer and a truck loader, which is not box stacking. The other had one clear box-stacking ad and one mixed ad. It failed the two-ad rule, but my new rule would count it. The second test also missed factories with only one ad, and the first missed one whose open ad showed no date.
+
+I planned 100 factories for each test and stopped at 20, because neither rule was worth finishing.
 
 ## Part 1. Who to contact, and why now
 
-**I believe** a food factory that keeps advertising hand-work jobs is a better first contact than one that doesn't.
+**I believe** a food factory with an open box-stacking or packing job is a better first contact than one without.
 
-**Because** repeat ads can mean the factory is growing or that workers keep leaving. For 19 of the 23 companies, the stories mention at least one of those problems. But the idea itself comes from only two factories.
+**Because** in 20 of the 23 companies' stories, people did heavy or repetitive hand work before the robots came. An open job shows that people do this work by hand today. It doesn't show that the factory is struggling.
 
-**The sign:** two or more job ads for the same factory, posted on different days in the last 90 days. The duties must say people lift, stack or pack by hand. A job title alone does not count.
+**The sign:** a job open today, on the company's own job site, for this factory. The duties must say people stack or pack boxes, cases or other finished products by hand. Mixing, truck loading, forklift work and job titles alone do not count.
 
 **Who to write to:** the person who runs the plant or its operations.
 
-**My test: is the sign common enough to keep going?** I draw 100 new factories at random from the same list, leaving out the first 100. Two AI readers check them separately, and I check every yes and every disagreement. If fewer than 5 show the sign, I drop this idea. I chose that limit myself.
+**My test: is the sign common enough to keep going?** I take 20 factories from the same random list that nobody has looked up. Two AI readers check them separately, and I judge every yes, every unsure and every disagreement. **The pass mark is at least 2 of 20**, set before looking. If it fails, I stop using job ads to choose factories.
+
+Luck matters with only 20. If 1 in 10 factories truly has the sign, I would still fail about 4 times in 10. If only 1 in 20 has it, I would pass about 1 time in 4. So a pass means only that the idea is worth building.
 
 **Formic's test: is it a better first contact?** Contact equal random groups with and without the sign. Send both the same plain email, with no mention of a job ad. **I'm wrong if** the group with the sign doesn't book more meetings per 100 factories, by more than luck explains.
 
 ## Part 2. What to say
 
-**The campaign: "A robot applied for your palletizing job."** Palletizing means stacking boxes on a pallet. Each message opens with the factory's own job ad, and a robot answers it. A short video shows a robot doing that work, labelled as a simulation unless it is real Formic footage.
+**The campaign: "A robot applied for your palletizing job."** Palletizing means stacking boxes on a pallet. Each message opens with the factory's own job ad, and a robot answers it. A short video shows a robot doing that work, labeled as a simulation unless it is real Formic footage.
 
 **I believe** this opening gets more interested replies than a plain email with the same offer.
 
@@ -47,7 +53,7 @@ I stopped at 20 and dropped the growth rule. Both factories with hand work had p
 
 **The test:** two versions with the same offer, video, length and sender. Only the opening changes. An interested reply asks a question, asks for a price or agrees to talk. **I'm wrong if** the robot opening doesn't win by more than luck explains.
 
-**Only Formic can run this test, and food factories alone are probably too few.** Proving a rise from 2% to 4% needs about 1,100 factories for each version. My first 20 suggest that about 500 of the 4,978 on my list show the sign, or 250 for each version. With only 20 checked, the real number could be anywhere from about 60 to 1,600 (95% range). To settle it, Formic would need to add makers of other boxed goods.
+**Only Formic can run this test, and food factories alone are probably too few.** Proving a rise in interested replies from 2% to 4% needs about 1,100 factories for each version. If 2 in 20 factories show the sign, that is about 500 of the 4,978 on my list, or 250 for each version. To settle it, Formic would need to add makers of other boxed goods.
 
 **Rules for the message:**
 
@@ -56,7 +62,8 @@ I stopped at 20 and dropped the growth rule. Both factories with hand work had p
 - It says it is an ad, with a postal address and a way to opt out.
 - It says the robot takes the heavy work, never that workers will lose their jobs.
 - It skips factories with news of layoffs, closing or a strike in the last 12 months.
-- If the ad is for other work, it names that work, but only if Formic publicly shows a robot doing it.
+- If the ad is for packing, not pallets, it says so, and only if Formic publicly shows a robot doing that work.
+- It is not sent if the job has closed.
 - Every fact about the factory comes from its own ad, with a link.
 
 ## Part 3. The system I will build
@@ -65,10 +72,10 @@ I stopped at 20 and dropped the growth rule. Both factories with hand work had p
 
 | Step | What happens | It works if |
 |---|---|---|
-| 1. Find | Collects new job ads each workday, with no files moved by hand | It runs 10 workdays in a row, and a run I break on purpose sends an alert |
-| 2. Check | Confirms the factory, date and hand work. Removes customers Formic names in public, and factories with layoff, closing or strike news | At least 48 of 50 kept factories are right |
-| 3. Person | Finds the plant or operations manager with Apollo | At least 45 of 50 still hold that job. Names stay private |
-| 4. Write | Claude writes the email and the video script. HeyGen makes the video | No invented facts in 50 messages |
+| 1. Find | Collects open job ads each workday, with no files moved by hand | It runs 10 workdays in a row, and a run I break on purpose sends an alert |
+| 2. Check | Confirms the factory, the hand work and that the job is still open. Removes customers Formic names in public, and factories ruled out in Part 2 | At least 48 of 50 kept factories are right |
+| 3. Person | Finds the plant or operations manager with Apollo, a contact database | At least 45 of 50 still hold that job. Names stay private |
+| 4. Write | Claude writes the email and the video script. HeyGen, an AI video tool, makes the video | No invented facts in 50 messages |
 | 5. Approve | A person says yes or no | 20 messages marked no or left unanswered are not sent |
 | 6. Send | Goes only to test inboxes I own | Every approved message reaches my test inboxes, and none goes anywhere else |
 | 7. Record | Saves every step in HubSpot | 100 of 100 test actions I add, such as a reply, appear once each |
@@ -87,5 +94,5 @@ I stopped at 20 and dropped the growth rule. Both factories with hand work had p
 
 - **Real results.** Test inboxes prove that the system works, not that factories like the message.
 - **Its customer, open deal and opt-out lists.** I can remove only the customers it names in public.
-- **Approval** from its lawyer and brand team before any real send.
+- **Approval** from its lawyer and brand team before any factory gets a message.
 - **Separate email addresses** for the campaign, starting with a few emails a day so they don't land in spam.
