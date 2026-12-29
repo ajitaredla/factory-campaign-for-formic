@@ -1,78 +1,91 @@
-# Factory Call List for Formic
+# Factory Campaign for Formic
 
-**The problem:** Formic rents robots to US factories. Its callers need to know which factories to call first.
+**The problem:** Formic rents robots to US factories. Its [GTM Engineer ad](https://job-boards.greenhouse.io/formic/jobs/4700352006) asks for automated, AI-powered campaigns that bring in more qualified leads, with results tracked.
 
-**My idea:** a daily call list. Every factory on it has a reason, a date and a link as proof, and passes checks before a caller sees it.
+**My idea:** one campaign for US food factories that keep advertising jobs lifting, stacking or packing by hand.
 
-## What 24 Formic customer stories show
+## What I learned first
 
-Two AI readers marked all 24 [customer stories](https://formic.co/resources/customer-stories) separately. The stories cover 23 companies. The readers agreed on 113 of 115 marks about problems, and I count a problem only when both said yes.
+**From 24 [Formic customer stories](https://formic.co/resources/customer-stories), covering 23 companies.** Two AI readers marked each story separately. I count a problem only when both said yes.
 
 | Before renting from Formic, the story mentions | Companies |
 |---|---|
 | Heavy or repetitive hand work | 20 of 23 |
 | Growing, or trouble keeping up with output | 18 of 23 |
-| Both of these | 15 of 23 |
 | Trouble hiring or keeping workers | 12 of 23 |
-| A specific change an outsider might have seen | 5 of 23 |
 
-- **"They can't hire" is not the most common problem.** Hand work and growth both come up more often.
-- **The timing is my guess.** Only 3 of the 5 changes had even a rough date. No story shows a change within 90 days of renting.
-- **The stories show only companies that bought.** They can't prove what makes a factory buy.
+These stories show only companies that bought, so they can't prove what makes a factory buy.
 
-## Part 1. Who to call, and why now
+**From my first test.** I first looked for hand work plus growth in the last 90 days. I drew 100 workplaces at random from the public list kept by [OSHA](https://www.osha.gov/itadata), the US workplace safety agency. All were listed as food makers with 20 or more workers. Two AI readers looked up the first 20.
 
-**My guess: hand work tells me who, and growth tells me when.**
+- Both readers found a dated job ad for lifting, stacking or packing by hand at 2 of 20. Both were unsure about 7 others, mostly because of missing or old dates.
+- 0 of 20 had news of finished growth. One had an expansion still under way, which my rule did not count.
 
-**I believe** that among factories that stack or pack boxes by hand, those with a recent sign of growth will book more meetings than those where I find no such sign.
+I stopped at 20 and dropped the growth rule. Both factories with hand work had posted at least three such ads in 90 days, which gave me the idea below.
 
-**Who to call:** the person who runs the plant or its operations, at a US food factory with 20 or more workers. I start with food because 16 of the 23 companies make or pack food or drink.
+## Part 1. Who to contact, and why now
 
-**The two signs, both at the same factory and both from the last 90 days:**
+**I believe** a food factory that keeps advertising hand-work jobs is a better first contact than one that doesn't.
 
-1. **Hand work:** a job ad whose duties say people lift, stack or pack by hand. A job title alone does not count.
-2. **Growth:** a dated public page says this factory added a line, a shift, space or a product. Plans, brand-new plants and general hiring do not count.
+**Because** repeat ads can mean the factory is growing or that workers keep leaving. For 19 of the 23 companies, the stories mention at least one of those problems. But the idea itself comes from only two factories.
 
-**Why growth could stand out now:** in a Census survey for the second quarter of 2026, [54.8% of food plants](https://foodindustryexecutive.com/2026/09/food-plants-havent-run-this-empty-since-2021-and-a-new-line-wont-fix-it/) running below full output blamed too few orders. Only 8.6% blamed too few workers. Plants could give more than one reason, and I read these numbers in a trade article, not the Census table.
+**The sign:** two or more job ads for the same factory, posted on different days in the last 90 days. The duties must say people lift, stack or pack by hand. A job title alone does not count.
 
-**First test, which I can run:** pick 100 food factories at random from the public list kept by [OSHA](https://www.osha.gov/itadata), the US workplace safety agency. Count how many show hand work, and how many of those also show growth.
+**Who to write to:** the person who runs the plant or its operations.
 
-- Two people mark the same factories separately. I look only at factories where at least one of them marked a sign. If they agree on fewer than 9 of 10 of those, I rewrite the rules and start again with 100 new factories.
-- If fewer than 5 of 100 show both signs, I drop the two-sign rule.
-- If more than half of the hand-work factories also show growth, growth doesn't help choose, so I drop it.
+**My test: is the sign common enough to keep going?** I draw 100 new factories at random from the same list, leaving out the first 100. Two AI readers check them separately, and I check every yes and every disagreement. If fewer than 5 show the sign, I drop this idea. I chose that limit myself.
 
-I chose all three limits myself.
+**Formic's test: is it a better first contact?** Contact equal random groups with and without the sign. Send both the same plain email, with no mention of a job ad. **I'm wrong if** the group with the sign doesn't book more meetings per 100 factories, by more than luck explains.
 
-**Final test, which only Formic can run:** call both groups in random order, with the same callers and the same number of tries. **I'm wrong if** the growth group does not book clearly more meetings per factory. The gap must be too big to be luck. For example, proving a rise from 2.5% to 5% needs about 900 factories in each group. Those rates are examples, not Formic's, and there may not be enough factories.
+## Part 2. What to say
 
-## Part 2. Why the list needs checks
+**The campaign: "A robot applied for your palletizing job."** Palletizing means stacking boxes on a pallet. Each message opens with the factory's own job ad, and a robot answers it. A short video shows a robot doing that work, labelled as a simulation unless it is real Formic footage.
 
-**I believe** raw job ads are too unreliable to give to a caller, and that the six checks below can fix this.
+**I believe** this opening gets more interested replies than a plain email with the same offer.
 
-**Because** in a first look at 44 packing and stacking ads, only 3 passed the basics: factory named, city shown, posted in the last 90 days, shown as open, and real hand work. Only 1 was from the last 30 days. Missing or old dates, and pages not shown as open, caused most failures. Of 7 "palletizer operator" ads, 4 were for factories that already run a stacking machine. One ad came from a company that is already a Formic customer. The sample was small and picked by hand.
+**Because** [Formic's story about Maintex](https://formic.co/resources/customer-stories/maintex-automates-with-formic-full-service-automation) says other vendors led with a price, while Formic opened with the customer's problem. That is one customer, so this is still a guess.
 
-**The checks:**
+**The test:** two versions with the same offer, video, length and sender. Only the opening changes. An interested reply asks a question, asks for a price or agrees to talk. **I'm wrong if** the robot opening doesn't win by more than luck explains.
 
-1. **Good data:** the factory, city and date are filled in, and it isn't a repeat.
-2. **Allowed to call:** not a customer, open deal, competitor or opt-out. If this check can't run, nothing goes out.
-3. **True reason:** every claim has a link and a date.
-4. **Right factory, right role:** the reason is about this site, and the job title to ask for is clear.
-5. **Human yes:** a person approves before anyone is contacted.
-6. **Saved correctly:** after saving, the sales record is reopened to confirm it is right.
+**Only Formic can run this test, and food factories alone are probably too few.** Proving a rise from 2% to 4% needs about 1,100 factories for each version. My first 20 suggest that about 500 of the 4,978 on my list show the sign, or 250 for each version. With only 20 checked, the real number could be anywhere from about 60 to 1,600 (95% range). To settle it, Formic would need to add makers of other boxed goods.
 
-**The checks work if**, on 50 or more new factories:
+**Rules for the message:**
 
-- At least 48 of 50 factories they keep are right, scored before the human yes. That suggests a true rate of about 88% or more.
-- They keep at least 40 of 50 right factories that a person found first.
-- There are no serious mistakes: an invented fact, the wrong factory or a customer Formic names in public.
-- They give the same answer three times in a row.
+- The subject line names Formic and says "your palletizing job", never just "your job".
+- It never pretends to be a real applicant or uses a factory's job application form.
+- It says it is an ad, with a postal address and a way to opt out.
+- It says the robot takes the heavy work, never that workers will lose their jobs.
+- It skips factories with news of layoffs, closing or a strike in the last 12 months.
+- If the ad is for other work, it names that work, but only if Formic publicly shows a robot doing it.
+- Every fact about the factory comes from its own ad, with a link.
 
-"Right" means a person opened the links and confirmed the site, the hand work, the growth and the dates.
+## Part 3. The system I will build
 
-**The checks don't work if** any one of these fails. No serious mistakes in 50 can still hide a real rate of about 6%, so the human yes stays.
+**I believe** one person can run this campaign in under 60 minutes a workday.
 
-## Needed before the first call
+| Step | What happens | It works if |
+|---|---|---|
+| 1. Find | Collects new job ads each workday, with no files moved by hand | It runs 10 workdays in a row, and a run I break on purpose sends an alert |
+| 2. Check | Confirms the factory, date and hand work. Removes customers Formic names in public, and factories with layoff, closing or strike news | At least 48 of 50 kept factories are right |
+| 3. Person | Finds the plant or operations manager with Apollo | At least 45 of 50 still hold that job. Names stay private |
+| 4. Write | Claude writes the email and the video script. HeyGen makes the video | No invented facts in 50 messages |
+| 5. Approve | A person says yes or no | 20 messages marked no or left unanswered are not sent |
+| 6. Send | Goes only to test inboxes I own | Every approved message reaches my test inboxes, and none goes anywhere else |
+| 7. Record | Saves every step in HubSpot | 100 of 100 test actions I add, such as a reply, appear once each |
+| 8. Stop | An opt-out or reply ends all messages to that person | 20 of 20 test opt-outs and replies stop the messages |
+| 9. Measure | A dashboard shows replies, meetings, open deals, cost per customer and money earned per dollar spent for each version, using sample data marked as sample | Its numbers match a count by hand |
 
-- Formic connects its customer, open deal and opt-out lists. I don't have them.
-- Formic's lawyer approves the calling, do-not-call and privacy rules.
-- I check that each job site's terms allow daily collection.
+**The system fails if** any row fails, or if checking and approving 5 new messages takes 60 minutes or more on any of the 10 days.
+
+**Channels:** I build email and video first. I draft LinkedIn posts and paid ads but don't run them, because they need Formic's budget and approval.
+
+**Tools:** the GTM Engineer ad names Apollo, Instantly, HeyGen and Claude, but no CRM (the system that stores customers and deals). I use HubSpot. A Formic [sales ad](https://job-boards.greenhouse.io/formic/jobs/4685610006) names Salesforce, so I keep that step easy to swap. I try Apollo and Instantly for sending, and write down which I keep and why.
+
+**Handover:** Formic's [Head of Marketing ad](https://job-boards.greenhouse.io/formic/jobs/4724916006) asks for documented systems that don't depend on one person, so I write a short guide for running and changing it.
+
+## What only Formic can add
+
+- **Real results.** Test inboxes prove that the system works, not that factories like the message.
+- **Its customer, open deal and opt-out lists.** I can remove only the customers it names in public.
+- **Approval** from its lawyer and brand team before any real send.
+- **Separate email addresses** for the campaign, starting with a few emails a day so they don't land in spam.
