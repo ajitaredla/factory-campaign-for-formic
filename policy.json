@@ -1,0 +1,109 @@
+{
+  "mode": "shadow",
+  "rank": {
+    "points": {
+      "cases": 3,
+      "heavy": 3,
+      "growth": 2,
+      "line": 2,
+      "hiring": 1
+    },
+    "pass_at": 0.7,
+    "random_share": 0.2
+  },
+  "check": {
+    "needed": 48,
+    "of": 50
+  },
+  "judge": {
+    "planted_errors_caught": 1.0,
+    "good_drafts_passed": 0.8
+  },
+  "batch_size": 10,
+  "max_repairs": 2,
+  "message": {
+    "max_words": 55,
+    "max_subject_words": 6,
+    "approved_lines": [
+      "Formic rents robots at one fixed monthly price, with no upfront cost.",
+      "Boxed Water automated stacking with Formic because people were lifting 28-pound cases, shift after shift.",
+      "Kari-Out's output rose 25% with Formic's palletizing robots, and it ordered 6 more."
+    ]
+  },
+  "stop": {
+    "drafts_failing": 0.3,
+    "last_drafts": 20,
+    "min_drafts": 10,
+    "bounce_rate": 0.02,
+    "min_sent_for_bounce": 50,
+    "complaint_rate": 0.001,
+    "broken_companies": 5
+  },
+  "auto_after": {
+    "approved_in_a_row": 100,
+    "changed_by_person": 0.02
+  },
+  "sender": {
+    "postal_address": "",
+    "opt_out_line": ""
+  },
+  "contact": {
+    "wanted": [
+      [
+        "chief operating"
+      ],
+      [
+        "chief operations"
+      ],
+      [
+        "coo"
+      ],
+      [
+        "vice president",
+        "operations"
+      ],
+      [
+        "vp",
+        "operations"
+      ],
+      [
+        "vice president",
+        "manufacturing"
+      ],
+      [
+        "vp",
+        "manufacturing"
+      ],
+      [
+        "director",
+        "manufacturing"
+      ],
+      [
+        "director",
+        "operations"
+      ],
+      [
+        "owner"
+      ],
+      [
+        "ceo"
+      ],
+      [
+        "chief executive"
+      ],
+      [
+        "president"
+      ],
+      [
+        "plant manager"
+      ]
+    ],
+    "unwanted": [
+      "quality",
+      "creative",
+      "business development",
+      "ventures",
+      "assistant"
+    ]
+  }
+}
