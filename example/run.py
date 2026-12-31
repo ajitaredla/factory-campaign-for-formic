@@ -6,7 +6,7 @@ from pathlib import Path
 from factory.line import Line
 
 POLICY = json.loads(Path("policy.json").read_text())
-EVIDENCE = {"check": {"right": 47, "of": 50}, "judge": {"planted_errors_caught": 1.0, "good_drafts_passed": 1.0}}
+EVIDENCE = {"check": {"right": 48, "of": 50}, "judge": {"planted_errors_caught": 1.0, "good_drafts_passed": 1.0}}
 
 
 def facts(product):
