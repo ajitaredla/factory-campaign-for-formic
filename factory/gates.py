@@ -36,9 +36,12 @@ def sentences(text):
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text.strip()) if s.strip()]
 
 
+SMALL = {"you", "your", "our", "the", "and", "for", "from", "that", "with"}
+
+
 def close_to(claim, quote):
-    """At least half of the claim's longer words are in the quote."""
-    stem = lambda t: {w[:5] for w in squash(t).split() if len(w) > 3}
+    """At least half of the claim's words are in the quote, small words left out."""
+    stem = lambda t: {w[:5] for w in squash(t).split() if len(w) > 2 and w not in SMALL}
     c = stem(claim)
     return bool(c) and len(c & stem(quote)) / len(c) >= 0.5
 
@@ -90,6 +93,8 @@ def message(draft, facts, rules):
         else:
             quotes.append(squash(text))
     approved = {squash(x) for x in rules["approved_lines"]}
+    if squash(sentences(body)[0]) not in approved:
+        problems.append("must open with a line about Formic or its customers")
     for s in sentences(body):
         q = squash(s)
         if q not in approved and not s.endswith("?") and q not in quotes:

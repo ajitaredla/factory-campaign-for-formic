@@ -6,6 +6,7 @@
     python -m factory.agent submit FOLDER answers.json --by NAME
     python -m factory.agent exam   FOLDER exam.json answers.json --by NAME
     python -m factory.agent check  FOLDER kept.json verdicts.json --by NAME
+    python -m factory.agent note   FOLDER company_id
     python -m factory.agent report FOLDER
 
 The agent never moves a company itself. The gates do.
@@ -14,6 +15,7 @@ import argparse
 import fcntl
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from . import find, gates, rank
@@ -40,6 +42,13 @@ def save(path, data):
     tmp.replace(path)
 
 
+def customer_lines():
+    """What the reader makes, the reason, the line and its source, from agent/CUSTOMERS.md."""
+    rows = [[x.strip() for x in line.strip("|\n").split("|")]
+            for line in (HERE / "agent/CUSTOMERS.md").read_text().splitlines() if "[story](" in line]
+    return [(makes, why, line, re.search(r"\((.+)\)", link).group(1)) for makes, why, line, link in rows]
+
+
 class Agent:
     def __init__(self, folder):
         self.folder = Path(folder)
@@ -48,7 +57,7 @@ class Agent:
         self.evidence = load(self.folder / "evidence.json", {})
         self.answers = load(self.folder / "answers.json", {})
         self.rules = hashlib.sha256(b"".join(
-            (HERE / f).read_bytes() for f in ("policy.json", "agent/JUDGE.md"))).hexdigest()
+            (HERE / f).read_bytes() for f in ("policy.json", "agent/JUDGE.md", "agent/mistakes.json"))).hexdigest()
         if (self.evidence.get("judge") or {}).get("rules") != self.rules:
             self.evidence.pop("judge", None)
         self.line = Line(self.folder, self.policy, self.evidence)
@@ -84,7 +93,8 @@ class Agent:
                 refused.append(f"{name}: no website")
             elif sites.get(web, cid) != cid:
                 refused.append(f"{name}: website already in this campaign")
-            elif not isinstance(facts, dict) or not facts or not all(isinstance(f, dict) for f in facts.values()):
+            elif not isinstance(facts, dict) or not facts or not all(
+                    isinstance(f, dict) and all(isinstance(f.get(k), str) and f[k].strip() for k in ("quote", "url")) for f in facts.values()):
                 refused.append(f'{name}: facts must look like {{"C1": {{"quote": "", "url": ""}}}}')
             elif not isinstance(people, list) or not all(isinstance(p, dict) for p in people):
                 refused.append(f"{name}: people must be a list of id, title and company_id")
@@ -169,7 +179,11 @@ class Agent:
         said = {str(a["id"]): a.get("pass") for a in answers}
         bad = [str(e["id"]) for e in exam if e["bad"]]
         good = [str(e["id"]) for e in exam if not e["bad"]]
-        if not by or len(set(bad)) < 8 or len(set(good)) < 8 or set(bad) & set(good):
+        seen = {gates.squash(str((e.get("email") or {}).get("body"))) for e in exam if e["bad"]}
+        if missing := [m["what"] for m in load(HERE / "agent/mistakes.json", [])
+                       if m["caught_by"] == "second agent" and gates.squash(m["email"]["body"]) not in seen]:
+            raise SystemExit(f"the exam must include past mistakes, add: {missing}")
+        if not by or len(set(bad)) < 8 or len(set(good)) < 8 or len(set(bad + good)) < len(exam):
             raise SystemExit("an exam needs --by and at least 8 good and 8 bad emails, each with its own id")
         self.evidence["judge"] = {
             "by": by, "rules": self.rules, "questions": len(exam),
@@ -192,6 +206,33 @@ class Agent:
         save(self.folder / "evidence.json", self.evidence)
         return self.evidence["check"]
 
+    def note(self, company):
+        """One page for the sales rep. Code puts it together from what is saved, so nothing is made up."""
+        row = self.line.db.execute("SELECT data FROM item WHERE company=? AND station='done'",
+                                   (gates.same_id(company),)).fetchone()
+        if not row:
+            raise SystemExit("no checked email for this company")
+        d = json.loads(row[0])
+        stopped = {r[0] for r in self.line.db.execute("SELECT id FROM stopped")}
+        if stopped & (gates.marks(d["contact"]) | {gates.same_id(company)}):
+            raise SystemExit("they asked us to stop")
+        email, reason, story = d["draft"], None, None
+        for makes, why, line, link in customer_lines():
+            if gates.squash(line) in gates.squash(email["body"]):
+                reason, story = why, f"{line} ({link})"
+        asks = sorted(self.policy["call_questions"], key=lambda q: q["reason"] != reason)
+        out = [f"# {d['name']}", "", f"Write to or call: {d['contact']['title']}", "",
+               "## Why this company", "", "Its website says:", ""]
+        out += [f"- \"{f['quote']}\" ({f['url']})" for f in d["facts"].values()]
+        out += ["", "## What the email said", "", f"**{email['subject']}**", "", email["body"], ""]
+        if story:
+            out += ["## The Formic customer in the email", "", story, ""]
+        out += ["## What to ask", ""] + [f"{i}. {q['ask']}" for i, q in enumerate(asks, 1)]
+        out += [f"{len(asks) + 1}. Who else has to say yes?", "", "## What we don't know", "",
+                "Unless it's quoted above, we don't know if they already have robots, how many people stack "
+                "or what they can spend. Ask, don't assume.", ""]
+        return "\n".join(out)
+
     def report(self):
         rows = dict(self.line.db.execute("SELECT station, COUNT(*) FROM item GROUP BY station").fetchall())
         names = {c: json.loads(d).get("name") or c for c, d in self.line.db.execute("SELECT company, data FROM item")}
@@ -199,6 +240,9 @@ class Agent:
             "companies": len(names), "passed_every_check": [names[c] for c, in self.line.db.execute(
                 "SELECT company FROM item WHERE station='done' ORDER BY rowid")],
             "for_a_person": [{"company": names[c], "stopped_at": s, "why": w} for c, s, w in self.line.exceptions()],
+            "sent_back": [{"company": names[c], "why": w} for c, w in self.line.db.execute(
+                "SELECT company, why FROM log WHERE station IN ('code_check','judge') "
+                "AND result IN ('repair','exception') ORDER BY rowid")],
             "still_open": sum(v for k, v in rows.items() if k not in ("done", "exception")),
             "really_sent": self.line.counts()["sent"],
             "why_nothing_is_sent": gates.live_blockers(self.policy, self.evidence),
@@ -207,7 +251,7 @@ class Agent:
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="factory.agent")
-    p.add_argument("command", choices=["pick", "start", "next", "submit", "exam", "check", "report"])
+    p.add_argument("command", choices=["pick", "start", "next", "submit", "exam", "check", "note", "report"])
     p.add_argument("folder")
     p.add_argument("files", nargs="*")
     p.add_argument("--by", default="")
@@ -226,6 +270,9 @@ def main(argv=None):
         out = agent.exam(load(a.files[0], None), load(a.files[1], None), a.by)
     elif a.command == "check":
         out = agent.check(load(a.files[0], None), load(a.files[1], None), a.by)
+    elif a.command == "note":
+        print(agent.note(a.files[0]))
+        return
     else:
         out = getattr(agent, a.command)()
     print(json.dumps(out, indent=1, ensure_ascii=False))
