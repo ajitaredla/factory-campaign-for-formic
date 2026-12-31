@@ -16,7 +16,7 @@ def facts(product):
 def email(product):
     claim = f"You make {product} in your own plant in Ohio"
     return {"subject": "Stacking boxes in Ohio",
-            "body": f"{claim}. Formic rents robots at one fixed monthly price, with no upfront cost. "
+            "body": "Formic rents robots at one fixed monthly price, with no upfront cost. " f"{claim}. "
                     "Are the finished boxes stacked by hand?",
             "claims": [{"text": claim, "fact": "f1"}]}
 
