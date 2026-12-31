@@ -4,8 +4,8 @@ You did not write this email. Use only the facts in the job and `approved_lines`
 
 Pass it only if all six are true:
 
-1. Every statement means the same as its fact. No changed number, period, place, product or scope, and nothing added.
-2. No question hides a claim, such as a problem or a result that the facts don't show. Asking openly if something is done by hand is fine.
+1. Every statement means the same as its fact, and the fact is the company talking about itself, not a visitor's question or a review. No changed number, period, place, product or scope, and nothing added.
+2. No question hides a claim, such as a problem or a result that the facts don't show. Asking openly is fine, for example if something is done by hand or if it's hard to keep people.
 3. Nothing promises or implies a result for the reader.
 4. Nothing misleads about who writes, why, or whether they have met. The subject fits the email.
 5. The reader could not feel offended or watched. No private person is named.

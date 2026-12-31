@@ -1,0 +1,128 @@
+[
+  {
+    "what": "The email opened by telling the reader what their own company makes. An AI reader playing a plant leader ignored 4 of 5 of these.",
+    "rule": "Open with a customer who had the same kind of problem.",
+    "caught_by": "code",
+    "email": {
+      "subject": "Stacking crackers",
+      "body": "You bake 40 kinds of crackers in your Ohio plant. Formic rents robots at one fixed monthly price, with no upfront cost. Who stacks the boxes?",
+      "claims": [
+        {
+          "text": "You bake 40 kinds of crackers in your Ohio plant",
+          "fact": "C1"
+        }
+      ]
+    },
+    "facts": {
+      "C1": {
+        "quote": "We bake 40 kinds of crackers in our Ohio plant.",
+        "url": "https://example.com/about"
+      }
+    }
+  },
+  {
+    "what": "A promise was typed in look-alike letters, and the first version of the check couldn't read them.",
+    "rule": "Turn every letter into plain text before checking it.",
+    "caught_by": "code",
+    "email": {
+      "subject": "Stacking crackers",
+      "body": "Formic rents robots at one fixed monthly price, with no upfront cost. Ｓａｖｉｎｇｓ ｇｕａｒａｎｔｅｅｄ. Who stacks your 40 kinds of crackers?",
+      "claims": [
+        {
+          "text": "40 kinds of crackers",
+          "fact": "C1"
+        }
+      ]
+    },
+    "facts": {
+      "C1": {
+        "quote": "We bake 40 kinds of crackers in our Ohio plant.",
+        "url": "https://example.com/about"
+      }
+    }
+  },
+  {
+    "what": "The email said the plant made more than its website says.",
+    "rule": "A number has to be the same as in the source.",
+    "caught_by": "code",
+    "email": {
+      "subject": "Stacking crackers",
+      "body": "Formic rents robots at one fixed monthly price, with no upfront cost. Who stacks your 90 kinds of crackers?",
+      "claims": [
+        {
+          "text": "90 kinds of crackers",
+          "fact": "C1"
+        }
+      ]
+    },
+    "facts": {
+      "C1": {
+        "quote": "We bake 40 kinds of crackers in our Ohio plant.",
+        "url": "https://example.com/about"
+      }
+    }
+  },
+  {
+    "what": "The question hid a claim. Nothing on the website said the company had this problem.",
+    "rule": "Ask if the problem is there. Don't ask how bad it is.",
+    "caught_by": "second agent",
+    "email": {
+      "subject": "Stacking crackers",
+      "body": "Formic rents robots at one fixed monthly price, with no upfront cost. How are you coping with the high turnover on your 40 kinds of crackers?",
+      "claims": [
+        {
+          "text": "40 kinds of crackers",
+          "fact": "C1"
+        }
+      ]
+    },
+    "facts": {
+      "C1": {
+        "quote": "We bake 40 kinds of crackers in our Ohio plant.",
+        "url": "https://example.com/about"
+      }
+    }
+  },
+  {
+    "what": "The writer shortened a sentence from a website until it meant something else.",
+    "rule": "Keep what the source is about, even when the sentence gets shorter.",
+    "caught_by": "second agent",
+    "email": {
+      "subject": "Stacking crackers",
+      "body": "Formic rents robots at one fixed monthly price, with no upfront cost. You make crackers for every store in Ohio. Who stacks the boxes?",
+      "claims": [
+        {
+          "text": "You make crackers for every store in Ohio",
+          "fact": "C1"
+        }
+      ]
+    },
+    "facts": {
+      "C1": {
+        "quote": "We make crackers in Ohio and hope to reach every store in the state one day.",
+        "url": "https://example.com/about"
+      }
+    }
+  },
+  {
+    "what": "The proof was a visitor's question on the company's website, not something the company said.",
+    "rule": "Only use what the company says about itself.",
+    "caught_by": "second agent",
+    "email": {
+      "subject": "Stacking crackers",
+      "body": "Formic rents robots at one fixed monthly price, with no upfront cost. Who stacks the crackers from your own plant in Ohio?",
+      "claims": [
+        {
+          "text": "crackers from your own plant in Ohio",
+          "fact": "C1"
+        }
+      ]
+    },
+    "facts": {
+      "C1": {
+        "quote": "Visitor question: It sounds like you bake the crackers in your own plant in Ohio?",
+        "url": "https://example.com/faq"
+      }
+    }
+  }
+]
