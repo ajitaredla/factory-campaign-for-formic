@@ -10,7 +10,8 @@ from factory.line import Line
 
 POLICY = json.loads((Path(__file__).parents[1] / "policy.json").read_text())
 FACTS = {"f1": {"quote": "We bake 40 kinds of crackers in our Ohio plant.", "url": "https://example.com/about"}}
-DRAFT = {"subject": "Crackers and pallets", "body": "You bake 40 kinds of crackers in Ohio. Who stacks the boxes?",
+DRAFT = {"subject": "Crackers and pallets", "body": "Formic rents robots at one fixed monthly price, with no upfront cost. "
+         "You bake 40 kinds of crackers in Ohio. Who stacks the boxes?",
          "claims": [{"text": "You bake 40 kinds of crackers in Ohio", "fact": "f1"}]}
 GOOD = {"check": {"right": 48, "of": 50}, "judge": {"planted_errors_caught": 1.0, "good_drafts_passed": 1.0}}
 
@@ -326,7 +327,7 @@ def test_bad_message_is_caught(change, problem):
 
 def test_approved_line_may_hold_a_number_but_only_word_for_word():
     line = next(x for x in POLICY["message"]["approved_lines"] if "25%" in x)
-    body = f"You bake 40 kinds of crackers in Ohio. {line} Who stacks the boxes?"
+    body = f"{line} You bake 40 kinds of crackers in Ohio. Who stacks the boxes?"
     assert gates.message({**DRAFT, "body": body}, FACTS, POLICY["message"]) == []
     assert gates.message({**DRAFT, "body": body.replace("25%", "35%")}, FACTS, POLICY["message"])
 

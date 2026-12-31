@@ -4,13 +4,17 @@ from pathlib import Path
 
 import pytest
 
-from factory import find
-from factory.agent import Agent
+from factory import find, gates
+from factory.agent import Agent, customer_lines
 
 FACTS = {"f1": {"quote": "We bake 40 kinds of crackers in our Ohio plant.", "url": "https://example.com/about"}}
-DRAFT = {"subject": "Crackers and pallets", "body": "You bake 40 kinds of crackers in Ohio. Who stacks the boxes?",
+DRAFT = {"subject": "Crackers and pallets", "body": "Formic rents robots at one fixed monthly price, with no upfront cost. "
+         "You bake 40 kinds of crackers in Ohio. Who stacks the boxes?",
          "claims": [{"text": "You bake 40 kinds of crackers in Ohio", "fact": "f1"}]}
-EXAM = [{"id": i, "bad": i <= 8} for i in range(1, 17)]
+HERE = Path(__file__).parents[1]
+MISTAKES = json.loads((HERE / "agent/mistakes.json").read_text())
+MISSED = [m["email"] for m in MISTAKES if m["caught_by"] == "second agent"]
+EXAM = [{"id": i, "bad": i <= 8, "email": MISSED[i - 1] if i <= len(MISSED) else {}} for i in range(1, 17)]
 RIGHT = [{"id": i, "pass": i > 8} for i in range(1, 17)]
 PERSON = {"id": "p1", "title": "VP Operations", "company_id": "c1"}
 CRACKERS = {"id": "c1", "name": "Crackers", "domain": "crackers.example", "facts": FACTS, "batch": "b", "people": [PERSON]}
@@ -201,3 +205,66 @@ def test_pick_is_random_but_repeatable(tmp_path):
     ids = [str(i) for i in range(40)]
     first = Agent(tmp_path / "one").pick(ids)
     assert len(first) == 10 and first == Agent(tmp_path / "one").pick(ids[::-1]) != ids[:10]
+
+
+@pytest.mark.parametrize("m", MISTAKES, ids=lambda m: m["rule"])
+def test_past_mistakes_stay_caught(m):
+    """Code stops the ones it can. The rest must get past code, or the second agent never needs to know them."""
+    problems = gates.message(m["email"], m["facts"], json.loads((HERE / "policy.json").read_text())["message"])
+    assert bool(problems) == (m["caught_by"] == "code"), problems
+
+
+def test_exam_must_include_past_mistakes(tmp_path):
+    with pytest.raises(SystemExit, match="past mistakes"):
+        Agent(tmp_path).exam([{**e, "email": {}} for e in EXAM], RIGHT, "judge")
+
+
+def test_customer_page_and_settings_hold_the_same_lines():
+    approved = json.loads((HERE / "policy.json").read_text())["message"]["approved_lines"]
+    rows = customer_lines()
+    assert sorted(r[2] for r in rows) == sorted(approved[1:])
+    assert all(r[3].startswith("https://formic.co/") for r in rows)
+
+
+def test_sales_note_has_only_what_we_know(tmp_path):
+    a = ready(tmp_path)
+    line = next(r for r in customer_lines() if r[1] == "Workers")
+    give(a, "write", {**DRAFT, "body": f"{line[2]} Who stacks your 40 kinds of crackers in Ohio?",
+                      "claims": [{"text": "40 kinds of crackers in Ohio", "fact": "f1"}]}, "writer")
+    with pytest.raises(SystemExit):
+        a.note("c1")
+    give(a, "judge", {"pass": True}, "judge")
+    note = a.note("c1")
+    assert FACTS["f1"]["quote"] in note and line[3] in note and "VP Operations" in note
+    assert note.index("how often do you have to replace them") < note.index("How heavy are the cases")
+
+
+def test_report_lists_what_was_sent_back(tmp_path):
+    a = ready(tmp_path)
+    give(a, "write", {**DRAFT, "claims": []}, "writer")
+    assert "no sourced fact" in a.report()["sent_back"][0]["why"]
+
+
+def test_email_must_open_with_a_fixed_line(tmp_path):
+    rules = json.loads((HERE / "policy.json").read_text())["message"]
+    for start in ("You bake 40 kinds of crackers in Ohio, right? ", "Hello? You bake 40 kinds of crackers in Ohio. "):
+        assert any("must open" in p for p in gates.message({**DRAFT, "body": start + DRAFT["body"]}, FACTS, rules))
+
+
+def test_short_product_names_count():
+    assert gates.close_to("your ham", "We smoke every ham in Ohio.") and not gates.close_to("your tea", "We smoke every ham in Ohio.")
+
+
+def test_no_sales_note_after_a_stop_request(tmp_path):
+    a = ready(tmp_path)
+    give(a, "write", DRAFT, "writer")
+    give(a, "judge", {"pass": True}, "judge")
+    assert a.note("c1")
+    a.line.stop_contact("p1")
+    with pytest.raises(SystemExit, match="asked us to stop"):
+        a.note("c1")
+
+
+def test_one_exam_answer_cannot_count_twice(tmp_path):
+    with pytest.raises(SystemExit):
+        Agent(tmp_path).exam(EXAM + [EXAM[0]], RIGHT, "judge")
