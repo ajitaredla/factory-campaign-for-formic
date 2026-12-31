@@ -26,10 +26,16 @@
     "max_subject_words": 6,
     "approved_lines": [
       "Formic rents robots at one fixed monthly price, with no upfront cost.",
-      "Kari-Out's output rose 25% with Formic's palletizing robots, and it ordered 6 more.",
-      "Cameron's Coffee went from no robots to five Formic palletizers in under 12 months.",
-      "Taffy Town went from stacking by hand to 5.5 million pounds stacked by Formic's robots.",
-      "Boxed Water automated stacking with Formic because people were lifting 28-pound cases, shift after shift."
+      "Cameron's Coffee struggled to find and keep people for production shifts, then went from no robots to five Formic palletizers in under a year.",
+      "ALTA Foods, a tortilla maker, saw its 12 stacking jobs turn over four times a year before it chose Formic to automate stacking.",
+      "Georgia Nut had a severe labor shortage and high order volumes when it got its first robot, from Formic.",
+      "The upfront cost of a robot held Taffy Town back, and now Formic's robots have stacked more than 279,000 cases of its taffy.",
+      "Masters Gallery, a cheese company, didn't have the capital to buy the equipment, so it rented robots from Formic.",
+      "Sunrise Family Farms, a yogurt maker, grew 250% in a year, and stacking by hand was straining its team before it chose Formic.",
+      "Wyandot Snacks was short on workers, and stacking was one of the most physical jobs on its line, before it chose Formic to automate it.",
+      "Boxed Water chose Formic's stacking robots because people were lifting 28-pound cases, shift after shift.",
+      "Land O'Frost, a deli meat company, dealt with staff shortages and turnover before it got stacking robots from Formic.",
+      "Kari-Out, a sauce packet maker, had 130% turnover at its plant in one year, and output rose 25% with Formic's robots."
     ]
   },
   "stop": {
@@ -108,13 +114,6 @@
       "assistant"
     ]
   },
-  "approved_line_sources": {
-    "Formic": "https://formic.co/",
-    "Kari-Out": "https://formic.co/resources/customer-stories/how-kari-out-automated-palletizing-without-capex",
-    "Cameron's Coffee": "https://formic.co/resources/customer-stories/cameron-s-coffee-hits-automation-easy-button-scaling-from-0-to-5-systems-in-12-mo",
-    "Taffy Town": "https://formic.co/resources/customer-stories/taffy-town-scaled-with-formic-full-service-automation",
-    "Boxed Water": "https://formic.co/resources/customer-stories/how-boxed-water-is-taking-the-strain-out-of-the-line-with-automation"
-  },
   "find": {
     "skip_names": [
       "winery",
@@ -163,5 +162,23 @@
       "VerTech Labs",
       "Wyandot"
     ]
-  }
+  },
+  "call_questions": [
+    {
+      "reason": "Heavy work",
+      "ask": "How heavy are the cases, and how many does one person stack in a shift?"
+    },
+    {
+      "reason": "Growth",
+      "ask": "Does stacking hold back how much you can make?"
+    },
+    {
+      "reason": "Workers",
+      "ask": "How many people stack today, and how often do you have to replace them?"
+    },
+    {
+      "reason": "Upfront cost",
+      "ask": "Have you looked at buying a robot? What stopped you?"
+    }
+  ]
 }

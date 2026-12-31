@@ -1,6 +1,6 @@
 # How it works
 
-It works like a factory line. Each step does one job, and then the work gets checked. If an email fails, it goes back to be fixed. If a company doesn't fit, it's dropped.
+Each step does one job, and then the work gets checked. If an email fails, it goes back to be fixed, twice at most. If a company doesn't fit, it's dropped.
 
 [Open the process map in Puzzle](https://app.puzzleapp.io/share/14466/factory-campaign-for-formic/section/58063). You can only view it, and you don't need a login.
 
@@ -9,7 +9,7 @@ I drew the map because Formic's [Head of Marketing ad](https://job-boards.greenh
 ```mermaid
 flowchart TD
   A[Find food makers<br/>Apollo] --> B{Own US plant,<br/>sells to businesses?<br/>Clay, then Claude}
-  B -->|No proof| X[Set aside]
+  B -->|No proof| X[Dropped]
   B -->|Yes| C[Pick 10]
   C --> D[Find who runs operations<br/>Apollo]
   D --> E[Write the email<br/>Claude]
@@ -33,10 +33,10 @@ Solid lines work today. Dotted lines are next.
 | 2. Check | Clay reads the website and answers yes, no or not sure. Claude opens the page and looks for the proof | Yes |
 | 3. Pick | 10 companies, at random for now | Yes |
 | 4. Find the person | Someone who runs operations, or the owner | Yes, but not their email address yet |
-| 5. Write | A short email. If the facts are too thin, the agent says no | Yes |
+| 5. Write | A short email that starts with a Formic customer who had the same kind of problem. If the facts are too thin, the agent says no | Yes |
 | 6. Check the email | Code checks sources, numbers and length. A separate agent checks the meaning | Yes |
 | 7. Send | One yes for the whole batch | No |
-| 8 to 12. After sending | HubSpot, replies, one follow-up, signed rentals, better ranking | No |
+| 8 to 12. After sending | HubSpot, replies, one follow-up, signed rentals, better ranking | No, except a one-page note for the sales rep. It says why the company was picked, what the email said and what to ask |
 
 ## Reading the map
 
@@ -48,4 +48,6 @@ The agent does steps 1 to 6. From step 4 on, it asks the code what to do next, d
 
 - [What the agent does on each run](agent/AGENT.md)
 - [How it writes](agent/WRITER.md)
+- [Why Formic's customers rented](agent/CUSTOMERS.md)
 - [How the second agent checks the email](agent/JUDGE.md)
+- [Mistakes it made, and the rule that stops each one](agent/mistakes.json)
