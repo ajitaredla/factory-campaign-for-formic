@@ -24,8 +24,8 @@ def words(text):
 
 
 def squash(text):
-    text = text.lower().replace("’", "'").replace("‘", "'")
-    return re.sub(r"[^a-z0-9%$']+", " ", text).strip()
+    text = unicodedata.normalize("NFKC", text).lower().replace("’", "'").replace("‘", "'")
+    return re.sub(r"[^\w%$']+", " ", text).strip()
 
 
 def numbers(text):
@@ -70,6 +70,8 @@ def message(draft, facts, rules):
     claims, quotes = draft.get("claims") or [], []
     if not claims:
         problems.append("no sourced fact")
+    if not isinstance(claims, list) or not all(isinstance(c, dict) and isinstance(c.get("fact"), str) for c in claims):
+        return problems + ["claims must be a list of {text, fact}"]
     for c in claims:
         text, fact = str(c.get("text") or ""), facts.get(c.get("fact")) or {}
         short = text[:60]
